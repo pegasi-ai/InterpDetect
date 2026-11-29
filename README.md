@@ -17,6 +17,20 @@ This project implements a novel approach to hallucination detection by leveragin
 
 The framework can work with existing labeled datasets or process raw data through the complete pipeline.
 
+### How InterpDetect flags a span
+
+In the paper’s financial question-answering example, InterpDetect accepts the two ratios copied from the retrieved document and flags the claimed 8% increase. It scores each span using signals from the retrieved context and the model’s internal knowledge.
+
+![Pipeline showing the retrieved financial figures, the generated answer, and the classifier flagging the 8% claim](docs/images/detection-pipeline.png)
+
+### Where the signal appears
+
+In the authors’ experiment, the parametric knowledge score differed most between hallucinated and truthful spans in the later layers. The left panel shows the score difference by layer. The right panel shows its correlation with the hallucination label.
+
+![Two bar charts showing the difference in parametric knowledge scores and their correlation with hallucination labels across model layers](docs/images/parametric-knowledge-by-layer.png)
+
+Both figures are from the [InterpDetect paper, Figures 1 and 3](https://arxiv.org/pdf/2510.21538).
+
 ## Features
 
 - **Interpretability Focus**: Uses interpretability techniques to understand model decisions
